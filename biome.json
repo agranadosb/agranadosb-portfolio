@@ -111,6 +111,26 @@
       }
     },
     {
+      "includes": ["src/features/blog/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/**", "!@/features/blog/**", "@/app/**", "./**", "../**"],
+                    "message": "A feature imports only its own folder and shared code (api, components, lib)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/features/contact/**"],
       "linter": {
         "rules": {
@@ -205,6 +225,26 @@
                       "./**",
                       "../**"
                     ],
+                    "message": "A feature imports only its own folder and shared code (api, components, lib)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/post/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/**", "!@/features/post/**", "@/app/**", "./**", "../**"],
                     "message": "A feature imports only its own folder and shared code (api, components, lib)."
                   }
                 ]

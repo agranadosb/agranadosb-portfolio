@@ -8,7 +8,7 @@ export const LANGUAGE_HOME: Record<Language, string> = {
   es: "/es/",
 };
 
-const LANGUAGES = Object.keys(LANGUAGE_HOME) as Language[];
+export const LANGUAGES = Object.keys(LANGUAGE_HOME) as Language[];
 
 export function languageFromPath(pathname: string): Language {
   const segment = pathname.split("/")[1];

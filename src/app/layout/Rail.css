@@ -47,6 +47,13 @@
   }
 }
 
+/* The rail item of the page the visitor is on, or of the part of the site it belongs to. */
+.rail a[aria-current] {
+  color: var(--accentText);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
 .rail__monogram {
   width: 32px;
   height: 32px;
@@ -171,6 +178,13 @@
     flex-direction: row;
     justify-content: space-around;
     padding: 0 6px;
+  }
+
+  /* Items shrink below 44 px rather than overflow the bar on the narrowest phones. */
+  .rail a,
+  .rail button {
+    flex: 0 1 44px;
+    min-width: 0;
   }
 
   .rail-sep {

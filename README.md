@@ -8,6 +8,8 @@ Built with **React 19 · TypeScript · React Router v8 · Vite · Biome**, pre-r
 
 `/` — one page in English, and `/es/` the same page in Spanish: cover, methodology and work areas, technology stack, experience, education and contact. Every word is in the served HTML, readable without JavaScript.
 
+`/blog/` and `/es/blog/` — the blog in each language, every post pre-rendered at its own address with its translation linked.
+
 `/alejandro-granados-cv.pdf` and `/alejandro-granados-cv-es.pdf` — the CV in each language, generated from the same copy and made to be read by recruiters and by screening tools.
 
 ## Getting started
@@ -44,14 +46,14 @@ Feature-based, with imports flowing one way: shared code → features → app.
 ```
 src/
   app/         # Shell: HTML document, routes, layout (rail, hexagon background) and pages
-  features/    # One folder per section (profile, methodology, areas, stack, experience, ...)
+  features/    # One folder per section (profile, methodology, areas, stack, experience, blog, post, ...)
   api/         # The only data source: the approved content and its types
   components/  # UI with no business concept
   lib/         # Shared capabilities: i18n, theme
   config/      # Site configuration
 ```
 
-Biome enforces the import boundaries, and CI runs build and lint on pull requests ready for review (not on drafts). All the content lives in `src/api/profile/es.ts`.
+Biome enforces the import boundaries, and CI runs build and lint on pull requests ready for review (not on drafts). The profile content lives in `src/api/profile/es.ts` and the posts in `src/api/blog/es.ts`, each with its English translation next to it.
 
 ## License
 
