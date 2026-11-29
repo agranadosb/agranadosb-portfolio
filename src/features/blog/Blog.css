@@ -1,0 +1,128 @@
+.blog {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.blog__header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.blog__author {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.blog__title {
+  margin: 0;
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.blog__dot {
+  color: var(--accentText);
+}
+
+.blog__posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* The whole card is the link: the title's link stretches over it, and the card draws the cues. */
+.post-card {
+  position: relative;
+  padding: 28px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-card__date {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.post-card__title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.post-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.post-card__link:focus-visible {
+  outline: none;
+}
+
+.post-card:has(.post-card__link:focus-visible) {
+  outline: 3px solid var(--accentText);
+  outline-offset: 3px;
+}
+
+.post-card__summary {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.post-card__cue {
+  margin-top: 4px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accentText);
+}
+
+@media (hover: hover) {
+  .post-card:hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .post-card:hover .post-card__link {
+    color: var(--accentText);
+  }
+
+  .post-card:hover .post-card__cue {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-card {
+    padding: 22px;
+  }
+}

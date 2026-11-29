@@ -1,7 +1,6 @@
 import type { MetaFunction } from "react-router";
 import { getProfileContent, type ProfileContent } from "@/api/profile";
 import { PageShell } from "@/app/layout/PageShell";
-import { SITE_URL } from "@/config/site";
 import { Areas } from "@/features/areas/Areas";
 import { Contact } from "@/features/contact/Contact";
 import { Education } from "@/features/education/Education";
@@ -9,56 +8,24 @@ import { Experience } from "@/features/experience/Experience";
 import { Methodology } from "@/features/methodology/Methodology";
 import { ProfileIntroduction } from "@/features/profile/ProfileIntroduction";
 import { Stack } from "@/features/stack/Stack";
-import {
-  DEFAULT_LANGUAGE,
-  LANGUAGE_HOME,
-  type Language,
-  languageFromPath,
-} from "@/lib/i18n/Language";
-
-const LOCALE: Record<Language, string> = { en: "en_US", es: "es_ES" };
-const SHARE_IMAGE: Record<Language, string> = { en: "og.png", es: "og-es.png" };
-
-const homeUrl = (language: Language) => new URL(LANGUAGE_HOME[language], SITE_URL).href;
+import { LANGUAGE_HOME, languageFromPath } from "@/lib/i18n/Language";
+import { absoluteUrl, pageMeta } from "@/lib/seo/pageMeta";
 
 export const meta: MetaFunction = ({ location }) => {
   const language = languageFromPath(location.pathname);
   const content = getProfileContent(language);
-  const { title, description } = content.meta;
-  const url = homeUrl(language);
-  const image = new URL(SHARE_IMAGE[language], SITE_URL).href;
-  const imageAlt = `${content.profile.name} · ${content.profile.role}`;
-  const languages = Object.keys(LANGUAGE_HOME) as Language[];
+  const path = LANGUAGE_HOME[language];
 
   return [
-    { title },
-    { name: "description", content: description },
-    { tagName: "link", rel: "canonical", href: url },
-    ...languages.map((alternate) => ({
-      tagName: "link",
-      rel: "alternate",
-      hrefLang: alternate,
-      href: homeUrl(alternate),
-    })),
-    { tagName: "link", rel: "alternate", hrefLang: "x-default", href: homeUrl(DEFAULT_LANGUAGE) },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: url },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:locale", content: LOCALE[language] },
-    ...languages
-      .filter((alternate) => alternate !== language)
-      .map((alternate) => ({ property: "og:locale:alternate", content: LOCALE[alternate] })),
-    { property: "og:image", content: image },
-    { property: "og:image:width", content: "1200" },
-    { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: imageAlt },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: image },
-    { name: "twitter:image:alt", content: imageAlt },
-    { "script:ld+json": person(content, url) },
+    ...pageMeta({
+      language,
+      path,
+      versions: LANGUAGE_HOME,
+      ...content.meta,
+      type: "website",
+      imageAlt: `${content.profile.name} · ${content.profile.role}`,
+    }),
+    { "script:ld+json": person(content, absoluteUrl(path)) },
   ];
 };
 

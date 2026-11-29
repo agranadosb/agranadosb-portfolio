@@ -1,4 +1,6 @@
+import { useLocation } from "react-router";
 import { getProfileContent } from "@/api/profile";
+import { blogPath } from "@/config/site";
 import { LANGUAGE_HOME, type Language } from "@/lib/i18n/Language";
 import { useLanguage } from "@/lib/i18n/useLanguage";
 
@@ -11,6 +13,7 @@ const STRINGS: Record<
     experience: string;
     education: string;
     contact: string;
+    blog: string;
     linkedin: string;
     github: string;
     hideMenu: string;
@@ -29,6 +32,7 @@ const STRINGS: Record<
     experience: "Experiencia",
     education: "Formación",
     contact: "Contacto",
+    blog: "Blog",
     linkedin: "LinkedIn",
     github: "GitHub",
     hideMenu: "Ocultar menú",
@@ -46,6 +50,7 @@ const STRINGS: Record<
     experience: "Experience",
     education: "Education",
     contact: "Contact",
+    blog: "Blog",
     linkedin: "LinkedIn",
     github: "GitHub",
     hideMenu: "Hide menu",
@@ -58,10 +63,14 @@ const STRINGS: Record<
   },
 };
 
-export function useRail() {
+export function useRail(translations: Partial<Record<Language, string>>) {
   const { language } = useLanguage();
+  // Pre-rendering sees /blog, the browser /blog/: both must mark the same item.
+  const { pathname } = useLocation();
+  const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const { profile } = getProfileContent(language);
   const strings = STRINGS[language];
+  const blog = blogPath(language);
 
   return {
     profile,
@@ -70,9 +79,16 @@ export function useRail() {
       .map((word) => word[0])
       .join(""),
     strings,
+    // The home's sections, reachable from every page.
+    home: LANGUAGE_HOME[language],
+    blog: {
+      href: blog,
+      current:
+        path === blog ? ("page" as const) : path.startsWith(blog) ? ("true" as const) : undefined,
+    },
     otherLanguage: {
       code: strings.otherLanguage,
-      href: LANGUAGE_HOME[strings.otherLanguage],
+      href: translations[strings.otherLanguage] ?? LANGUAGE_HOME[strings.otherLanguage],
       label: strings.readInOtherLanguage,
     },
   };
