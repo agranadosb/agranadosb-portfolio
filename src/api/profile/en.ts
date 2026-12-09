@@ -179,7 +179,13 @@ export const CONTENT: ProfileContent = {
     },
     {
       capability: "Language models",
-      tools: ["LLMs (Claude)", "RAG", "AI agents (MCP)", "LLM evaluation"],
+      tools: [
+        "LLMs (Claude)",
+        "RAG",
+        "AI agents (MCP)",
+        "LLM evaluation",
+        "AI-assisted development (Claude Code)",
+      ],
     },
     {
       capability: "Geospatial",
@@ -220,7 +226,15 @@ export const CONTENT: ProfileContent = {
       ],
     },
     { capability: "Observability", tools: ["Logs, metrics & tracing (OpenTelemetry)"] },
-    { capability: "Delivery and quality", tools: ["CI/CD (GitHub Actions)", "Testing (pytest)"] },
+    {
+      capability: "Delivery and quality",
+      tools: [
+        "Continuous delivery",
+        "Feature-Driven Development (FDD)",
+        "CI/CD (GitHub Actions)",
+        "Testing (pytest)",
+      ],
+    },
     { capability: "Languages", tools: ["Python", "SQL", "Go", "TypeScript", "C++"] },
     {
       capability: "Architecture and design",
@@ -240,6 +254,8 @@ export const CONTENT: ProfileContent = {
         "Technical strategy",
         "Engineering team management",
         "Hiring",
+        "People development",
+        "Stakeholder management",
         "Agile methodology (Scrum, roadmaps)",
         "Engineering standards",
       ],
@@ -279,8 +295,13 @@ export const CONTENT: ProfileContent = {
               "Defined the company's technology strategy and its development and architecture standards.",
               "Designed the domain data products of each business line, and I coordinate their development and deployment.",
               "I coordinate 7 teams of about 4 people, with their Product Owners and Tech Leads, and how they work: tasks, projects and ceremonies. I take part in hiring technical profiles and work with the management board.",
+              "Grew the team: a QA engineer became a Product Owner, and an engineer a Tech Lead and then head of infrastructure.",
+              "I manage several products at once, IT systems included (ERP, identity, cloud), and align their stakeholders.",
               "Chose the AI-assisted development tool through an A/B test between Claude and GitHub Copilot.",
-              "Reduced infrastructure costs on GCP.",
+              "Centered development on AI: FDD, skills and documentation so agents never lose the company's context.",
+              "With AI from analysis to deployment and continuous delivery, features went from shipping in months to days.",
+              "Built an MCP server that connects AI agents, Claude above all, to the company's CRM and documentation.",
+              "Reduced infrastructure costs on GCP by 40%.",
             ],
           },
           {

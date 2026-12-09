@@ -186,7 +186,13 @@ export const CONTENT: ProfileContent = {
     },
     {
       capability: "Modelos de lenguaje",
-      tools: ["LLMs (Claude)", "RAG", "AI agents (MCP)", "LLM evaluation"],
+      tools: [
+        "LLMs (Claude)",
+        "RAG",
+        "AI agents (MCP)",
+        "LLM evaluation",
+        "AI-assisted development (Claude Code)",
+      ],
     },
     {
       capability: "Geoespacial",
@@ -227,7 +233,15 @@ export const CONTENT: ProfileContent = {
       ],
     },
     { capability: "Observabilidad", tools: ["Logs, metrics & tracing (OpenTelemetry)"] },
-    { capability: "Entrega y calidad", tools: ["CI/CD (GitHub Actions)", "Testing (pytest)"] },
+    {
+      capability: "Entrega y calidad",
+      tools: [
+        "Continuous delivery",
+        "Feature-Driven Development (FDD)",
+        "CI/CD (GitHub Actions)",
+        "Testing (pytest)",
+      ],
+    },
     { capability: "Lenguajes", tools: ["Python", "SQL", "Go", "TypeScript", "C++"] },
     {
       capability: "Arquitectura y diseño",
@@ -247,6 +261,8 @@ export const CONTENT: ProfileContent = {
         "Estrategia técnica",
         "Gestión de equipos de ingeniería",
         "Contratación",
+        "Desarrollo de personas",
+        "Gestión de stakeholders",
         "Metodología ágil (Scrum, roadmaps)",
         "Estándares de ingeniería",
       ],
@@ -286,8 +302,13 @@ export const CONTENT: ProfileContent = {
               "Definí la estrategia tecnológica de la empresa y sus estándares de desarrollo y arquitectura.",
               "Diseñé los productos de datos por dominio de cada línea de negocio y coordino su desarrollo y despliegue.",
               "Coordino 7 equipos de unas 4 personas, con sus Product Owners y Tech Leads, y su forma de trabajar: tareas, proyectos y ceremonias. Participo en la contratación de perfiles técnicos y me coordino con el consejo de dirección.",
+              "Hice crecer al equipo: un QA pasó a Product Owner, y un técnico a Tech Lead y luego a responsable de infraestructura.",
+              "Gestiono varios productos a la vez, sistemas IT incluidos (ERP, identidad, nube), y alineo a sus partes interesadas.",
               "Elegí la herramienta de desarrollo asistido por IA mediante un test A/B entre Claude y GitHub Copilot.",
-              "Reduje los costes de infraestructura en GCP.",
+              "Centré el desarrollo en la IA: FDD, skills y documentación para que los agentes no pierdan el contexto de la empresa.",
+              "Con IA del análisis al despliegue y entrega continua, las funcionalidades pasaron de entregarse en meses a días.",
+              "Construí un servidor MCP que conecta los agentes de IA, sobre todo Claude, con el CRM y la documentación de la empresa.",
+              "Reduje un 40\u00a0% los costes de infraestructura en GCP.",
             ],
           },
           {
